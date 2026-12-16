@@ -14,7 +14,7 @@
     line-height: 1.75;
   }
   .container {
-    max-width: 850px;
+    max-width: 950px;
     margin: 0 auto;
     background: #ffffff;
     padding: 25px;
@@ -123,6 +123,177 @@
     font-weight: bold;
     color: #333;
   }
+
+  /* --- Audio & Embed Section Styles (4 Headings x 3 Columns = 12 Items) --- */
+  .audio-master-section {
+    margin-top: 30px;
+    padding-top: 20px;
+    border-top: 2px dashed #b0bec5;
+  }
+  .audio-section-title {
+    text-align: center;
+    color: #1b5e20;
+    font-size: 19px;
+    font-weight: bold;
+    margin-bottom: 6px;
+  }
+  .audio-section-subtitle {
+    text-align: center;
+    color: #546e7a;
+    font-size: 13.5px;
+    margin-bottom: 22px;
+  }
+  .category-group {
+    margin-bottom: 24px;
+    background: #f8fafc;
+    border: 1px solid #cfd8dc;
+    border-radius: 10px;
+    padding: 15px;
+  }
+  .category-header {
+    font-size: 16px;
+    font-weight: bold;
+    color: #0d47a1;
+    margin-bottom: 14px;
+    padding-bottom: 8px;
+    border-bottom: 2px solid #bbdefb;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+  }
+  .category-header.military-theme {
+    color: #1b5e20;
+    border-bottom-color: #c8e6c9;
+  }
+  /* 3 ချောင်းတစ်တန်း Grid Layout */
+  .audio-grid-3col {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 14px;
+  }
+  @media (max-width: 768px) {
+    .audio-grid-3col {
+      grid-template-columns: 1fr;
+    }
+  }
+  .audio-card {
+    background: #ffffff;
+    border: 1px solid #d0d7de;
+    border-radius: 8px;
+    padding: 12px;
+    transition: all 0.2s ease;
+    box-shadow: 0 1px 4px rgba(0,0,0,0.04);
+    display: flex;
+    flex-direction: column;
+    justify-content: space-between;
+  }
+  .audio-card:hover {
+    border-color: #1976d2;
+    box-shadow: 0 4px 10px rgba(25, 118, 210, 0.12);
+  }
+  .audio-card.active-card {
+    border: 2px solid #1b5e20;
+    background-color: #f1f8e9;
+  }
+  .audio-card-top {
+    cursor: pointer;
+    display: flex;
+    align-items: flex-start;
+    gap: 10px;
+  }
+  .play-badge {
+    background: #0d47a1;
+    color: #fff;
+    min-width: 34px;
+    height: 34px;
+    border-radius: 50%;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 13px;
+    font-weight: bold;
+    flex-shrink: 0;
+    margin-top: 2px;
+  }
+  .military-theme .play-badge,
+  .audio-card.military-card .play-badge {
+    background: #2e7d32;
+  }
+  .audio-info {
+    flex: 1;
+  }
+  .audio-title {
+    font-size: 14px;
+    font-weight: bold;
+    color: #1c1e21;
+    line-height: 1.4;
+    margin-bottom: 4px;
+    text-decoration: underline dotted #90a4ae;
+  }
+  .audio-card:hover .audio-title {
+    color: #0d47a1;
+  }
+  .audio-meta {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    font-size: 12px;
+    color: #546e7a;
+  }
+  .duration-tag {
+    background: #eceff1;
+    color: #263238;
+    padding: 1px 6px;
+    border-radius: 4px;
+    font-weight: bold;
+    font-family: monospace;
+  }
+  .embed-drawer {
+    display: none;
+    margin-top: 10px;
+    padding-top: 10px;
+    border-top: 1px dashed #cfd8dc;
+    font-size: 12.5px;
+    color: #37474f;
+  }
+  .embed-drawer.open {
+    display: block;
+  }
+  .embed-desc {
+    margin-bottom: 8px;
+    line-height: 1.5;
+  }
+  .drive-iframe {
+    width: 100%;
+    height: 62px;
+    border: none;
+    border-radius: 6px;
+    background: #e8eaed;
+  }
+  .direct-audio {
+    width: 100%;
+    height: 36px;
+    margin-top: 4px;
+  }
+  .synth-btn {
+    width: 100%;
+    padding: 6px 10px;
+    margin-top: 6px;
+    background: #2e7d32;
+    color: #fff;
+    border: none;
+    border-radius: 5px;
+    font-family: inherit;
+    font-size: 12.5px;
+    font-weight: bold;
+    cursor: pointer;
+  }
+  .synth-btn:hover {
+    background: #1b5e20;
+  }
+  .synth-btn.playing {
+    background: #c62828;
+  }
 </style>
 </head>
 <body>
@@ -133,7 +304,7 @@
   <!-- အဆင့် (၁) -->
   <div class="accordion-item">
     <button class="accordion-header" onclick="toggleAccordion(this)">
-      <span>အဆင့် (၁) - ခရီးစဉ် စတင်ပြင်ဆင်ခြင်းနှင့် ထောက်ခံစာရယူခြင်း (၁၂.၁၂.၂၀၂၆)</span>
+      <span>အဆင့် (၁) - ခရီးစဉ် စတင်ပြင်ဆင်ခြင်းနှင့် ထောက်ခံစာရယူခြင်း (၇.၁၂.၂၀၂၆)</span>
       <span class="icon">+</span>
     </button>
     <div class="accordion-content">
@@ -177,7 +348,7 @@
   <!-- အဆင့် (၄) -->
   <div class="accordion-item">
     <button class="accordion-header" onclick="toggleAccordion(this)">
-      <span>အဆင့် (၄) - နောင်လုံခရိုင် တောင်းကြားလမ်း  ဖမ်းဆီးခေါ်ဆောင်ခြင်းနှင့် ချုပ်နှောင်ရာနေရာ</span>
+      <span>အဆင့် (၄) - နောင်လုံခရိုင် တောင်းကြားလမ်း ဖမ်းဆီးခေါ်ဆောင်ခြင်းနှင့် ချုပ်နှောင်ရာနေရာ</span>
       <span class="icon">+</span>
     </button>
     <div class="accordion-content">
@@ -240,12 +411,12 @@
         <li><strong>Reg. FIR (တိုင်ကြားသည့် အကြောင်းအရာ):</strong> မတရားဖမ်းဆီး ငွေညှစ်တောင်းခံခြင်းနှင့် ခြိမ်းခြောက်ငွေတောင်းခံခြင်းအား တိုင်ကြားခြင်း (ရက်စွဲ - ၁၅.၁၂.၂၀၂၆)။</li>
         <li><strong>FIR Information (ငွေညှစ်ခံရမှုနှင့် ထပ်မံခြိမ်းခြောက်ခံရမှု):</strong>
           <ul class="sub-list">
-            <li><strong>ပထမအကြိမ် ဖြစ်စဉ် (၁၂.၁၂.၂၀၂၆):</strong> ဖမ်းဆီးချုပ်နှောင်ထားစဉ် ငွေကျပ် <span class="highlight">၈၀ သိန်း လက်ငင်းငွေသားပေးပြီး ကျန်သိန်း ၃၀ အား ကားသမားမှပေးမည် ဖြစ်ကြောင်း သူပေးသည်ကို တခြားနောက်တစ်ဦးမသိစေလိုကြောင်း ပြောခဲ့ပြီး အကုန်စုစုပေါင်း (သိန်းတစ်ရာ့တစ်ဆယ်)</span> ပေးချေခဲ့ရပြီးမှ မိန်းမနဲ့ကလေးတွေ့ခဲ့ရသည် ထို့နောက်ဘားအံမှာ သုခအအေးခမ်းရိပ်သာတွင် ညအိပ်ပီးမနက်မှ   မြဝတီမြို့သို့ ပြန်လာခဲ့သည်။</li>
-            <li><strong>ဒုတိယအကြိမ် ဖြစ်စဉ် (၁၄.၁၂.၂၀၂၆ ညနေ ၃:၃၀ နာရီ):</strong> မြဝတီမြို့၊ အမှတ် (၅) ရပ်ကွက်ရုံး၌ ရပ်ကွက်အုပ်ချုပ်ရေးမှူးနှင့် ပြန်ပေးဆွဲသူတို့ ပူးပေါင်း၍ ရုံးသို့လာရန် ငွေထပ်မံတောင်းခံကာ မပေးပါက သိန်း ၃၀ မပေးပါက လမ်းမှာမတွေ့စေနဲ့ မင်းယာက်ျားကော မင်းကောဟု ကလေးချီလျှက် မိမိဇနီးသည်အား ဘောစိ ခေါ် အုပ်ချုပ်ရေးမှု့ ရှေ့တွင် ခြိမ်းခြောက်ပြောဆိုခဲ့သည်။ တရားသော တုန့်ပြန်မှု့ အားလုပ်ဆောင်ပေးပါ။ ထိုစကားကြောင့်ဇနီးသည်မှာ ကြောက်ရွံနေပါသည်။ </li>
+            <li><strong>ပထမအကြိမ် ဖြစ်စဉ် (၁၂.၁၂.၂၀၂၆):</strong> ဖမ်းဆီးချုပ်နှောင်ထားစဉ် ငွေကျပ် <span class="highlight">၈၀ သိန်း လက်ငင်းငွေသားပေးပြီး ကျန်သိန်း ၃၀ အား ကားသမားမှပေးမည် ဖြစ်ကြောင်း သူပေးသည်ကို တခြားနောက်တစ်ဦးမသိစေလိုကြောင်း ပြောခဲ့ပြီး အကုန်စုစုပေါင်း (သိန်းတစ်ရာ့တစ်ဆယ်)</span> ပေးချေခဲ့ရပြီးမှ မိန်းမနဲ့ကလေးတွေ့ခဲ့ရသည် ထို့နောက်ဘားအံမှာ သုခအအေးခမ်းရိပ်သာတွင် ညအိပ်ပီးမနက်မှ မြဝတီမြို့သို့ ပြန်လာခဲ့သည်။</li>
+            <li><strong>ဒုတိယအကြိမ် ဖြစ်စဉ် (၁၄.၁၂.၂၀၂၆ ညနေ ၃:၃၀ နာရီ):</strong> မြဝတီမြို့၊ အမှတ် (၅) ရပ်ကွက်ရုံး၌ ရပ်ကွက်အုပ်ချုပ်ရေးမှူးနှင့် ပြန်ပေးဆွဲသူတို့ ပူးပေါင်း၍ ရုံးသို့လာရန် ငွေထပ်မံတောင်းခံကာ မပေးပါက သိန်း ၃၀ မပေးပါက လမ်းမှာမတွေ့စေနဲ့ မင်းယာက်ျားကော မင်းကောဟု ကလေးချီလျှက် မိမိဇနီးသည်အား ဘောစိ ခေါ် အုပ်ချုပ်ရေးမှု့ ရှေ့တွင် ခြိမ်းခြောက်ပြောဆိုခဲ့သည်။ တရားသော တုန့်ပြန်မှု့ အားလုပ်ဆောင်ပေးပါ။ ထိုစကားကြောင့်ဇနီးသည်မှာ ကြောက်ရွံနေပါသည်။</li>
           </ul>
         </li>
-        <li><strong>Print out of FIR (သက်သေခံ အထောက်အထားများ):</strong> ၁၄.၁၂.၂၀၂၆ ရက်နေ့ ဖမ်းစီးထားဆဲ ငွေရှာ ပါ လော၍ မိမိဇနီးအား  ခြိမ်းခြောက်ငွေတောင်းခံပြောဆိုထားသည့် အသံဖိုင် (Audio Record)၊ ကားသမားပုံ နှင့် ငွေလက်ခံခြိမ်းခြောက်သူ (၂) ဦး၏ ဓာတ်ပုံမှတ်တမ်းများ။</li>
-        <li><strong>Submit FIR (တောင်းဆိုချက်):</strong> တပ်မတော်၏ ဂုဏ်သိက္ခာကို အသုံးချ၍ ပြန်ပေးဆွဲငွေညှစ်သူများနှင့် မိမိတို့အား အဖွဲစည်းပြောသော်လည်း  ရပ်ကွက်အုပ်ချုပ်ရေးမှူးသည် မချေမငံမိမိတို့အား ပြောဆို၍ သူတို့က ကားသမားတွေပါဟု ပြောကာ ကာကွယ်ပြောဆို သောဘဘောထားများ အား အသံအပြည့်စုံသက်သေရှိသည်  တရားဥပဒေနှင့်အညီ အမြန်ဆုံး အရေးယူပေးရန်နှင့် မိသားစုအသက်အန္တရာယ် လုံခြုံရေးအတွက် ကူညီစောင့်ရှောက်ပေးပါရန် တင်ပြခြင်း။</li>
+        <li><strong>Print out of FIR (သက်သေခံ အထောက်အထားများ):</strong> ၁၄.၁၂.၂၀၂၆ ရက်နေ့ ဖမ်းစီးထားဆဲ ငွေရှာ ပါ လော၍ မိမိဇနီးအား ခြိမ်းခြောက်ငွေတောင်းခံပြောဆိုထားသည့် အသံဖိုင် (Audio Record)၊ ကားသမားပုံ နှင့် ငွေလက်ခံခြိမ်းခြောက်သူ (၂) ဦး၏ ဓာတ်ပုံမှတ်တမ်းများ။</li>
+        <li><strong>Submit FIR (တောင်းဆိုချက်):</strong> တပ်မတော်၏ ဂုဏ်သိက္ခာကို အသုံးချ၍ ပြန်ပေးဆွဲငွေညှစ်သူများနှင့် မိမိတို့အား အဖွဲစည်းပြောသော်လည်း ရပ်ကွက်အုပ်ချုပ်ရေးမှူးသည် မချေမငံမိမိတို့အား ပြောဆို၍ သူတို့က ကားသမားတွေပါဟု ပြောကာ ကာကွယ်ပြောဆို သောဘဘောထားများ အား အသံအပြည့်စုံသက်သေရှိသည် တရားဥပဒေနှင့်အညီ အမြန်ဆုံး အရေးယူပေးရန်နှင့် မိသားစုအသက်အန္တရာယ် လုံခြုံရေးအတွက် ကူညီစောင့်ရှောက်ပေးပါရန် တင်ပြခြင်း။</li>
       </ul>
     </div>
   </div>
@@ -258,24 +429,289 @@
     </button>
     <div class="accordion-content">
       <ul>
-        <li><strong>Police Station & Investigation (စစ်ဆေးရမည့် အချက်များ):</strong> သက်ဆိုင်ရာ ဖမ်းသည့်အဖွဲ့အား ခရီးစဉ်တစ်လျှောက် ပါဝင်ပတ်သက်သူများ (ကားတာဝန်ခံ၊ BGO ယာဉ်မောင်း၊ ရဲလေး ခေါ် ဗိုလ်ကြီး၊ ငွေလက်ခံ သွားရောက်ညှိနိူင်း ပေးမည်ဟုပြော၍ အချိန်မှီရွေးရန် မရွေးပါက ရှေ့တန်းရောက်မည်ဟု ပြောသည်ဟု ဇနီးသည်အား  ခြိမ်းခြောက်သူ ၂ ဦး နှင့် အမှတ် ၅ စိုက်ဇုန် ရပ်ကွက်အုပ်ချုပ်ရေးမှူး) ထံလာရောက်ပြောကြားသောသူသည် ငွေလက်ခံသူ တစ်ဦးလဲ ဖြစ်သည် ။</li>
+        <li><strong>Police Station & Investigation (စစ်ဆေးရမည့် အချက်များ):</strong> သက်ဆိုင်ရာ ဖမ်းသည့်အဖွဲ့အား ခရီးစဉ်တစ်လျှောက် ပါဝင်ပတ်သက်သူများ (ကားတာဝန်ခံ၊ BGO ယာဉ်မောင်း၊ ရဲလေး ခေါ် ဗိုလ်ကြီး၊ ငွေလက်ခံ သွားရောက်ညှိနိူင်း ပေးမည်ဟုပြော၍ အချိန်မှီရွေးရန် မရွေးပါက ရှေ့တန်းရောက်မည်ဟု ပြောသည်ဟု ဇနီးသည်အား ခြိမ်းခြောက်သူ ၂ ဦး နှင့် အမှတ် ၅ စိုက်ဇုန် ရပ်ကွက်အုပ်ချုပ်ရေးမှူး) ထံလာရောက်ပြောကြားသောသူသည် ငွေလက်ခံသူ တစ်ဦးလဲ ဖြစ်သည် ။</li>
         <li><strong>Company Person (သက်ဆိုင်ရာ အဖွဲ့အစည်းများ):</strong> မတရားဖမ်းဆီးခံရသူ <strong>ရဲရင့်အောင် မိသားစု</strong> အပါအဝင် တပ်မတော်အမည်ကို အလွဲသုံးစားပြုလုပ်ထားသဖြင့် သက်ဆိုင်ရာ တပ်မတော်တာဝန်ရှိသူများနှင့် အုပ်ချုပ်ရေးအဖွဲ့အစည်းများထံ အချက်အလက်များ ပေးပို့ခြင်း။</li>
         <li><strong>Crime Related Person (ပြစ်မှုနှင့် ဆက်နွှယ်သူများ စာရင်း):</strong>
           <ul class="sub-list">
-            <li>ခရီးသွားလိုသည့် အခါ ဆက်သွယ် ပြီး ဘယ်ကားသမားဖုန်းဆက်မည်ဟုပြောသော ရွှေလမ်း ဟုခေါ်သော ခရီးသွား ယာဥ် များအပိုင် ပိုင်ရှင် ကားတာဝန်ခံ ဦးသန်းထိုက် မှတဆင့် မြဝတီ 12ဂိတ်နီးတွင်လာရောက်ကြိုသော ကားမှာ တစ်စီးဖြစ်ပြီး ထိုကားမှတဆင့် အမှန်တကယ်စီးနှင်းသည့် လိူင်စင်အမဲ BGO 4P-7634  လိုင်စင်ကား ယာဉ်မောင်း  / ဓာတ်ပုံမှတ်တမ်းရှိ)</li>
-            <li>အမှတ် (၅) စိုက်ဇုန်ရုံးမှာရှင်းရန် အိမ်သို့လာရောက်ခေါ်သော လည်ပင်းအနီးပတ် အဖွဲစည်းဦးထုပ် နှင့် အိမ်သို့လာ၍ ရုံးကခေါ်သည် ငွေကိစ္စ ပြောရန်လာပေးပါ လို့လာရောက်ပြောဆိုသူ မှ ခေါ်သဖြင့် မိမိဇနီးနှင့်ကလေး ဇနီးအမဖြစ်သူ နှင့်အကိုများမှလိုက်၍ ရုံးတွင်ခေါ်ရှင်းရန်  အုပ်ချုပ်ရေးမှူးနဲ့တွေ့ရသည် </li>
-            <li>ရဲလေး (ခေါ်) ဆရာဗိုလ်ကြီးရဲလေး ဂိတ်ရှိသည် ဟု စခန်းရှိသည်ဟု ကားသမားမှပြောပြီး 5 မိနစ် အကြာတွင် စတင်ဖမ်းစီးခံရပြီး မဖမ်းခင်ကားသမားမှ ေလမ်းကြောင်းရှင်း/မရှင်း ဖုန်း (၄) ကြိမ် တိတိ လမ်းဟောင်း မြို့ရှောင်လမ်းကသွားမည်ဖြစ်ကြောင်းအရိပ်အမွက်ပြောသည် ထို့နောက်အသင့်စောင့်နေသည်ဟုထင်ရသော ကား BMW နှင့် ယှဥ်နံပါတ် Crown YGN -7  1N-2158 ကားတစ်စီး လဲရှိသည်ကိုသတိထားမိသည်။ မိမိအားလာရောက်ခေါ်ရာတွင်လဲ ထို 1N-2158 ကားသာဖြစ်ပြီး ကားမှ Sensor Error Alarm မနားတမ်းအော်နေပြီး မိမိတို့အား ခေါ်ဆောင်သည့်အခါမှာလဲ မျက်နှာစွတ် ကားပြောင်းလဲတပ်ရသညိ့ကားတွင်လဲ ထိုကား Error နှင့်ထပ်တူညီနေသည်။ မိမိအားစတင်ခေါ်ရာတွင် မြဝတီသို့ လာရောက်တောင်းယူသော ကလားခေါ်လူသည် လဲ ဖမ်းစီးရာတွင် ပါဝင်သည်မှာသေချာပါသည်။ M416 ဟုထင်ရသော ပြောင်းအရှည် အသစ်မဲနက်နေသော အီကွေးမန့်နှင့်အတူ ဝတ်ဆင်ထားပြီး ပြန်လည်ရွှေးထုပ်ရာတွင်လဲ သူကိူယ်တိုင်ကားမောင်း၍ လာခေါ်သည် လာခေါ်ရာတွင် လက်ထိပ်သော့ အား မင်းမှာရှိလား ငါ့မှာရှိတာသူလားဟုမေးနေပြီး မိမိနှင့်အတူ ဖမ်းဆီးခံရသော သူနှင့် စတင်နာမည်ခေါ် ကိုဝတုတ်ဟု ခေါ်သော လူနာမည်ခေါ်ရာတွင် ဘယ်သူလဲမေး၍ ထိုအချိန်က ဖိုးချမ်းလား အေးချမ်းလား မသေချာ ကလားဟု ပြော၍ မျက်လုံးစီးစတင် ချွတ်ခွာသည် ထို့နောက်မိမိအား ကျ​တော့ ယောက်ဖ နှစ်ယောက်ပါ သူတို့က ဗိုလ်တွေ ဟုသိရသည်။  သူတို့နှစ်ဦးအား မြင်တွေ့ရစဥ်တွင်မိမိအားဖမ်းသူသည်ကားမောင်းနေခြင်းကိုတွေ့ရသည် ထိုသူမှပြောသောအခါ ရန်ကုန်ပြန်နေတဲ့လမ်းကပြန်လာတာဟုပြော၍ လိမ်ခဲ့သည် ထို့နောက် မစံပယ်ဟုခေါ်သော အမတစ်ယောက်အားဖုန်းဆကိ၍ လက်ထိပ် သော့နံပါတ်ကဘယ်လောက်ပါဟု ဖုန်းဆကိပြောနေသည် ခနအကြာတွင် ခြံတခါးဝ အပြာရောင် တခါး အရှည် နားသို့သွား၍ အုပ်ဘောင် နံရံဘောင်ကြားမှ သောသွားယူသည် အထဲကလူကိုမတွေ့ရပါ ပြီးနောက်ငွေလက်ခံသူတစ်ဦးမှ လက်ထိပ်ဖြုတ်ပေးသည် ယခုကိစ္စအားနူတ်ပိတ်နေရန်နှင့် ကူညီတာ ဇနီးနဲ့ကလေးသနားခြင်းကြောင့်ဖြစ်ကြောင်းသာပြောပြီး မိမိဇနီးနဲ့တွေ့မှသာငွေပေးရကြောင်း သိရသဖြင့် ကလေးငယ်နှင့်ဇနီးလုံ​ခြုံရေးအတွက် ဦးစားပေး၍ ဒေါသဖြစ်နေသော်လည်း ထိန်းသိမ်းခဲ့ပါသည်။  /li>
+            <li>ခရီးသွားလိုသည့် အခါ ဆက်သွယ် ပြီး ဘယ်ကားသမားဖုန်းဆက်မည်ဟုပြောသော ရွှေလမ်း ဟုခေါ်သော ခရီးသွား ယာဥ် များအပိုင် ပိုင်ရှင် ကားတာဝန်ခံ ဦးသန်းထိုက် မှတဆင့် မြဝတီ 12ဂိတ်နီးတွင်လာရောက်ကြိုသော ကားမှာ တစ်စီးဖြစ်ပြီး ထိုကားမှတဆင့် အမှန်တကယ်စီးနှင်းသည့် လိူင်စင်အမဲ BGO 4P-7634 လိုင်စင်ကား ယာဉ်မောင်း / ဓာတ်ပုံမှတ်တမ်းရှိ)</li>
+            <li>အမှတ် (၅) စိုက်ဇုန်ရုံးမှာရှင်းရန် အိမ်သို့လာရောက်ခေါ်သော လည်ပင်းအနီးပတ် အဖွဲစည်းဦးထုပ် နှင့် အိမ်သို့လာ၍ ရုံးကခေါ်သည် ငွေကိစ္စ ပြောရန်လာပေးပါ လို့လာရောက်ပြောဆိုသူ မှ ခေါ်သဖြင့် မိမိဇနီးနှင့်ကလေး ဇနီးအမဖြစ်သူ နှင့်အကိုများမှလိုက်၍ ရုံးတွင်ခေါ်ရှင်းရန် အုပ်ချုပ်ရေးမှူးနဲ့တွေ့ရသည်</li>
+            <li>ရဲလေး (ခေါ်) ဆရာဗိုလ်ကြီးရဲလေး ဂိတ်ရှိသည် ဟု စခန်းရှိသည်ဟု ကားသမားမှပြောပြီး 5 မိနစ် အကြာတွင် စတင်ဖမ်းစီးခံရပြီး မဖမ်းခင်ကားသမားမှ လမ်းကြောင်းရှင်း/မရှင်း ဖုန်း (၄) ကြိမ် တိတိ လမ်းဟောင်း မြို့ရှောင်လမ်းကသွားမည်ဖြစ်ကြောင်းအရိပ်အမွက်ပြောသည် ထို့နောက်အသင့်စောင့်နေသည်ဟုထင်ရသော ကား BMW နှင့် ယှဥ်နံပါတ် Crown YGN -7 1N-2158 ကားတစ်စီး လဲရှိသည်ကိုသတိထားမိသည်။ မိမိအားလာရောက်ခေါ်ရာတွင်လဲ ထို 1N-2158 ကားသာဖြစ်ပြီး ကားမှ Sensor Error Alarm မနားတမ်းအော်နေပြီး မိမိတို့အား ခေါ်ဆောင်သည့်အခါမှာလဲ မျက်နှာစွတ် ကားပြောင်းလဲတပ်ရသညိ့ကားတွင်လဲ ထိုကား Error နှင့်ထပ်တူညီနေသည်။ မိမိအားစတင်ခေါ်ရာတွင် မြဝတီသို့ လာရောက်တောင်းယူသော ကလားခေါ်လူသည် လဲ ဖမ်းစီးရာတွင် ပါဝင်သည်မှာသေချာပါသည်။ M416 ဟုထင်ရသော ပြောင်းအရှည် အသစ်မဲနက်နေသော အီကွေးမန့်နှင့်အတူ ဝတ်ဆင်ထားပြီး ပြန်လည်ရွှေးထုပ်ရာတွင်လဲ သူကိူယ်တိုင်ကားမောင်း၍ လာခေါ်သည် လာခေါ်ရာတွင် လက်ထိပ်သော့ အား မင်းမှာရှိလား ငါ့မှာရှိတာသူလားဟုမေးနေပြီး မိမိနှင့်အတူ ဖမ်းဆီးခံရသော သူနှင့် စတင်နာမည်ခေါ် ကိုဝတုတ်ဟု ခေါ်သော လူနာမည်ခေါ်ရာတွင် ဘယ်သူလဲမေး၍ ထိုအချိန်က ဖိုးချမ်းလား အေးချမ်းလား မသေချာ ကလားဟု ပြော၍ မျက်လုံးစီးစတင် ချွတ်ခွာသည် ထို့နောက်မိမိအား ကျတော့ ယောက်ဖ နှစ်ယောက်ပါ သူတို့က ဗိုလ်တွေ ဟုသိရသည်။ သူတို့နှစ်ဦးအား မြင်တွေ့ရစဥ်တွင်မိမိအားဖမ်းသူသည်ကားမောင်းနေခြင်းကိုတွေ့ရသည် ထိုသူမှပြောသောအခါ ရန်ကုန်ပြန်နေတဲ့လမ်းကပြန်လာတာဟုပြော၍ လိမ်ခဲ့သည် ထို့နောက် မစံပယ်ဟုခေါ်သော အမတစ်ယောက်အားဖုန်းဆကိ၍ လက်ထိပ် သော့နံပါတ်ကဘယ်လောက်ပါဟု ဖုန်းဆကိပြောနေသည် ခနအကြာတွင် ခြံတခါးဝ အပြာရောင် တခါး အရှည် နားသို့သွား၍ အုပ်ဘောင် နံရံဘောင်ကြားမှ သောသွားယူသည် အထဲကလူကိုမတွေ့ရပါ ပြီးနောက်ငွေလက်ခံသူတစ်ဦးမှ လက်ထိပ်ဖြုတ်ပေးသည် ယခုကိစ္စအားနူတ်ပိတ်နေရန်နှင့် ကူညီတာ ဇနီးနဲ့ကလေးသနားခြင်းကြောင့်ဖြစ်ကြောင်းသာပြောပြီး မိမိဇနီးနဲ့တွေ့မှသာငွေပေးရကြောင်း သိရသဖြင့် ကလေးငယ်နှင့်ဇနီးလုံခြုံရေးအတွက် ဦးစားပေး၍ ဒေါသဖြစ်နေသော်လည်း ထိန်းသိမ်းခဲ့ပါသည်။</li>
             <li>ဇနီးထံမှ ငွေသားလက်ခံ၍ ညနေ ၅:၀၀ နာရီအမီ မရွေးပါက ဘူးသီးတောင်ရှေ့တန်းပို့မည်ဟု ခြိမ်းခြောက်သူ (၂) ဦး (ဓာတ်ပုံမှတ်တမ်းရှိ)</li>
-            <li>တိုင်ကြားစာ ဇယားကွက်ပါ မိမိမှသံသယရှိသူ  ကျူးလွန်သူ ဟုယူဆရသော (၁) နှင့် (၂) (တိုင်ကြားသူမှ အမည်/ရာထူး/နေရပ်လိပ်စာ တိကျစွာ သိရှိထားပြီးဖြစ်သည်)</li>
+            <li>တိုင်ကြားစာ ဇယားကွက်ပါ မိမိမှသံသယရှိသူ ကျူးလွန်သူ ဟုယူဆရသော (၁) နှင့် (၂) (တိုင်ကြားသူမှ အမည်/ရာထူး/နေရပ်လိပ်စာ တိကျစွာ သိရှိထားပြီးဖြစ်သည်)</li>
           </ul>
         </li>
       </ul>
     </div>
   </div>
 
+  <!-- ========================================================================= -->
+  <!-- အဆင့် (၇) အောက်ခြေ - MP3 Audio & Google Drive Embed (ခေါင်းစဉ် ၄ ခု x ၃ ခုတစ်တန်း = ၁၂ ခု) -->
+  <!-- ========================================================================= -->
+  <div class="audio-master-section">
+    <div class="audio-section-title">🎧 သက်သေခံ အသံဖိုင်များနှင့် တပ်မတော်ဂုဏ်ပြု တီးလုံးသံစဉ်များ (Embed ၁၂ ခု)</div>
+    <div class="audio-section-subtitle">ခေါင်းစဉ်ငယ်ကို နှိပ်ပါက တွဲထားသော Google Drive / MP3 Audio နှင့် အကြောင်းအရာ တိုက်ရိုက်ပွင့်ပါမည်</div>
+
+    <!-- ခေါင်းစဉ် (၁) - ၃ ချောင်းတစ်တန်း -->
+    <div class="category-group">
+      <div class="category-header">
+        <span>ခေါင်းစဉ် (၁) - ဖမ်းဆီးခြင်းနှင့် ငွေညှစ်ခြိမ်းခြောက်မှု အသံမှတ်တမ်းများ</span>
+        <span style="font-size:12px; color:#546e7a;">(ဖိုင် ၁ မှ ၃)</span>
+      </div>
+      <div class="audio-grid-3col">
+        <!-- Item 1 -->
+        <div class="audio-card" id="card-1">
+          <div class="audio-card-top" onclick="toggleAudioCard('card-1')">
+            <div class="play-badge">▶</div>
+            <div class="audio-info">
+              <div class="audio-title">၁။ ညနေ ၅:၀၀ နာရီအမီ မရွေးပါက ရှေ့တန်းပို့မည်ဟု ခြိမ်းခြောက်သံ</div>
+              <div class="audio-meta">
+                <span>Google Drive MP3</span>
+                <span class="duration-tag">02:45</span>
+              </div>
+            </div>
+          </div>
+          <div class="embed-drawer">
+            <div class="embed-desc"><strong>အကြောင်းအရာ (နမူနာ):</strong> ၁၂.၁၂.၂၀၂၆ ရက်နေ့ ဖမ်းဆီးထားစဉ် ဇနီးထံသို့ ငွေကျပ် သိန်း ၁၁၀ အမြန်လာရွေးရန် ခြိမ်းခြောက်ပြောဆိုထားသည့် မူရင်းအသံဖိုင်။</div>
+            <!-- Google Drive File ID အစားထိုးရန်: YOUR_DRIVE_FILE_ID_1 -->
+            <iframe class="drive-iframe" src="https://drive.google.com/file/d/YOUR_DRIVE_FILE_ID_1/preview" allow="autoplay"></iframe>
+          </div>
+        </div>
+
+        <!-- Item 2 -->
+        <div class="audio-card" id="card-2">
+          <div class="audio-card-top" onclick="toggleAudioCard('card-2')">
+            <div class="play-badge">▶</div>
+            <div class="audio-info">
+              <div class="audio-title">၂။ ငွေကျပ် သိန်း ၈၀ လက်ငင်းပေးချေမှုနှင့် ကျန် ၃၀ သိန်း ညှိနှိုင်းသံ</div>
+              <div class="audio-meta">
+                <span>Google Drive MP3</span>
+                <span class="duration-tag">03:18</span>
+              </div>
+            </div>
+          </div>
+          <div class="embed-drawer">
+            <div class="embed-desc"><strong>အကြောင်းအရာ (နမူနာ):</strong> ငွေလက်ခံသူ ၂ ဦးနှင့် ကားသမားတို့အကြား ငွေပေးချေမှုအပေါ် နှုတ်ပိတ်ရန် ပြောဆိုထားသည့် အသံမှတ်တမ်း။</div>
+            <iframe class="drive-iframe" src="https://drive.google.com/file/d/YOUR_DRIVE_FILE_ID_2/preview" allow="autoplay"></iframe>
+          </div>
+        </div>
+
+        <!-- Item 3 -->
+        <div class="audio-card" id="card-3">
+          <div class="audio-card-top" onclick="toggleAudioCard('card-3')">
+            <div class="play-badge">▶</div>
+            <div class="audio-info">
+              <div class="audio-title">၃။ ကားသမားမှ လမ်းကြောင်းရှင်း/မရှင်း ဖုန်း (၄) ကြိမ် ဆက်သွယ်မှုမှတ်တမ်း</div>
+              <div class="audio-meta">
+                <span>Google Drive MP3</span>
+                <span class="duration-tag">01:52</span>
+              </div>
+            </div>
+          </div>
+          <div class="embed-drawer">
+            <div class="embed-desc"><strong>အကြောင်းအရာ (နမူနာ):</strong> သာမညမှ အထွက် တောင်ကြားလမ်းမရောက်မီ ကြိုတင်ချိတ်ဆက်ပြောဆိုခဲ့သည့် ဖုန်းခေါ်ဆိုမှု အချက်အလက်။</div>
+            <iframe class="drive-iframe" src="https://drive.google.com/file/d/YOUR_DRIVE_FILE_ID_3/preview" allow="autoplay"></iframe>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- ခေါင်းစဉ် (၂) - ၃ ချောင်းတစ်တန်း -->
+    <div class="category-group">
+      <div class="category-header">
+        <span>ခေါင်းစဉ် (၂) - အမှတ် (၅) ရပ်ကွက်ရုံး ထပ်မံခြိမ်းခြောက်မှု အသံဖိုင်များ</span>
+        <span style="font-size:12px; color:#546e7a;">(ဖိုင် ၄ မှ ၆)</span>
+      </div>
+      <div class="audio-grid-3col">
+        <!-- Item 4 -->
+        <div class="audio-card" id="card-4">
+          <div class="audio-card-top" onclick="toggleAudioCard('card-4')">
+            <div class="play-badge">▶</div>
+            <div class="audio-info">
+              <div class="audio-title">၄။ ၁၄.၁၂.၂၀၂၆ ရက်နေ့ ရပ်ကွက်ရုံးရှေ့ ဇနီးသည်အား ခြိမ်းခြောက်သံ</div>
+              <div class="audio-meta">
+                <span>Google Drive MP3</span>
+                <span class="duration-tag">04:10</span>
+              </div>
+            </div>
+          </div>
+          <div class="embed-drawer">
+            <div class="embed-desc"><strong>အကြောင်းအရာ (နမူနာ):</strong> ကလေးချီလျက် ရုံးသို့လာရောက်စဉ် ကျန်ငွေ သိန်း ၃၀ မပေးပါက လမ်းမှာမတွေ့စေနဲ့ဟု ခြိမ်းခြောက်သည့် အသံဖိုင်။</div>
+            <iframe class="drive-iframe" src="https://drive.google.com/file/d/YOUR_DRIVE_FILE_ID_4/preview" allow="autoplay"></iframe>
+          </div>
+        </div>
+
+        <!-- Item 5 -->
+        <div class="audio-card" id="card-5">
+          <div class="audio-card-top" onclick="toggleAudioCard('card-5')">
+            <div class="play-badge">▶</div>
+            <div class="audio-info">
+              <div class="audio-title">၅။ အုပ်ချုပ်ရေးမှူးမှ ပြန်ပေးဆွဲသူများဘက်မှ ကာကွယ်ပြောဆိုသည့် အသံဖိုင်</div>
+              <div class="audio-meta">
+                <span>Google Drive MP3</span>
+                <span class="duration-tag">03:05</span>
+              </div>
+            </div>
+          </div>
+          <div class="embed-drawer">
+            <div class="embed-desc"><strong>အကြောင်းအရာ (နမူနာ):</strong> "သူတို့က ကားသမားတွေပါ" ဟု ပြောဆိုကာ မချေမငံ တုံ့ပြန်ပြောဆိုထားသည့် အသံသက်သေ အပြည့်အစုံ။</div>
+            <iframe class="drive-iframe" src="https://drive.google.com/file/d/YOUR_DRIVE_FILE_ID_5/preview" allow="autoplay"></iframe>
+          </div>
+        </div>
+
+        <!-- Item 6 -->
+        <div class="audio-card" id="card-6">
+          <div class="audio-card-top" onclick="toggleAudioCard('card-6')">
+            <div class="play-badge">▶</div>
+            <div class="audio-info">
+              <div class="audio-title">၆။ အိမ်သို့လာရောက်ခေါ်ဆောင်သူနှင့် ဖုန်းအပြန်အလှန် ဆက်သွယ်သံ</div>
+              <div class="audio-meta">
+                <span>Google Drive MP3</span>
+                <span class="duration-tag">02:15</span>
+              </div>
+            </div>
+          </div>
+          <div class="embed-drawer">
+            <div class="embed-desc"><strong>အကြောင်းအရာ (နမူနာ):</strong> ရုံးကခေါ်သည် ငွေကိစ္စလာရှင်းပါဟု အိမ်တိုင်ရာရောက် လာရောက်ခေါ်ဆောင်စဉ် မှတ်တမ်းတင်ထားသည့် အသံဖိုင်။</div>
+            <iframe class="drive-iframe" src="https://drive.google.com/file/d/YOUR_DRIVE_FILE_ID_6/preview" allow="autoplay"></iframe>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- ခေါင်းစဉ် (၃) - မြန်မာ့တပ်မတော် ဂုဏ်ပြုစစ်ချီတေးနှင့် တီးလုံးသံစဉ်များ (၃ ချောင်းတစ်တန်း) -->
+    <div class="category-group" style="border-color: #a5d6a7; background: #f1f8e9;">
+      <div class="category-header military-theme">
+        <span>🎺 ခေါင်းစဉ် (၃) - မြန်မာ့တပ်မတော် အားပေးသီချင်းနှင့် စစ်ချီတီးလုံးများ (Click to Direct Play)</span>
+        <span style="font-size:12px; color:#2e7d32;">(တီးလုံး ၇ မှ ၉)</span>
+      </div>
+      <div class="audio-grid-3col">
+        <!-- Item 7 (Tatmadaw March 1) -->
+        <div class="audio-card military-card" id="card-7">
+          <div class="audio-card-top" onclick="toggleAudioCard('card-7', true, 1)">
+            <div class="play-badge">🎵</div>
+            <div class="audio-info">
+              <div class="audio-title">၇။ တပ်မတော်အင်အား ရှိမှ တိုင်းပြည်အင်အား ရှိမည် (စစ်ချီတီးလုံး)</div>
+              <div class="audio-meta">
+                <span>Direct MP3 / တီးလုံး</span>
+                <span class="duration-tag">03:42</span>
+              </div>
+            </div>
+          </div>
+          <div class="embed-drawer">
+            <div class="embed-desc"><strong>တီးလုံးအကြောင်းအရာ:</strong> အမိမြန်မာနိုင်ငံတော်နှင့် တပ်မတော်၏ ဂုဏ်သိက္ခာကို ဖော်ကျူးသည့် ဂုဏ်ပြုစစ်ချီတီးလုံး သံစဉ်။ (ခေါင်းစဉ်နှိပ်သည်နှင့် တီးလုံးသံ စတင်ဖွင့်ပေးပါမည်)</div>
+            <button class="synth-btn" id="btn-march-1" onclick="toggleMarchMelody(1, this)">🔊 စစ်ချီတီးလုံးသံစဉ် တိုက်ရိုက်ဖွင့်ရန် / ပိတ်ရန်</button>
+            <iframe class="drive-iframe" style="margin-top:6px;" src="https://drive.google.com/file/d/YOUR_TATMADAW_MARCH_ID_1/preview" allow="autoplay"></iframe>
+          </div>
+        </div>
+
+        <!-- Item 8 (Tatmadaw March 2) -->
+        <div class="audio-card military-card" id="card-8">
+          <div class="audio-card-top" onclick="toggleAudioCard('card-8', true, 2)">
+            <div class="play-badge">🎵</div>
+            <div class="audio-info">
+              <div class="audio-title">၈။ ဇာတိမာန်နှင့် ပြည်သူ့တပ်မတော် အားပေးဂုဏ်ပြုတေး တီးလုံး</div>
+              <div class="audio-meta">
+                <span>Direct MP3 / တီးလုံး</span>
+                <span class="duration-tag">04:05</span>
+              </div>
+            </div>
+          </div>
+          <div class="embed-drawer">
+            <div class="embed-desc"><strong>တီးလုံးအကြောင်းအရာ:</strong> တရားဥပဒေစိုးမိုးရေးနှင့် ပြည်သူလူထု လုံခြုံရေးအတွက် အားပေးဂုဏ်ပြုထားသည့် စစ်တီးဝိုင်း ဘင်ခရာတီးလုံး။</div>
+            <button class="synth-btn" id="btn-march-2" onclick="toggleMarchMelody(2, this)">🔊 ဂုဏ်ပြုတီးလုံးသံစဉ် တိုက်ရိုက်ဖွင့်ရန် / ပိတ်ရန်</button>
+            <iframe class="drive-iframe" style="margin-top:6px;" src="https://drive.google.com/file/d/YOUR_TATMADAW_MARCH_ID_2/preview" allow="autoplay"></iframe>
+          </div>
+        </div>
+
+        <!-- Item 9 (Tatmadaw March 3) -->
+        <div class="audio-card military-card" id="card-9">
+          <div class="audio-card-top" onclick="toggleAudioCard('card-9', true, 3)">
+            <div class="play-badge">🎵</div>
+            <div class="audio-info">
+              <div class="audio-title">၉။ အောင်စည်ရွမ်းသံ နှင့် အောင်ပွဲခံ စစ်ချီတီးလုံးသံစဉ် (Instrumental)</div>
+              <div class="audio-meta">
+                <span>Direct MP3 / တီးလုံး</span>
+                <span class="duration-tag">03:28</span>
+              </div>
+            </div>
+          </div>
+          <div class="embed-drawer">
+            <div class="embed-desc"><strong>တီးလုံးအကြောင်းအရာ:</strong> အမှန်တရားနှင့် တရားမျှတမှု ဖော်ဆောင်ရေး အားပေးတေးသွား နောက်ခံတီးလုံးသံစဉ်။</div>
+            <button class="synth-btn" id="btn-march-3" onclick="toggleMarchMelody(3, this)">🔊 အောင်စည်တီးလုံးသံစဉ် တိုက်ရိုက်ဖွင့်ရန် / ပိတ်ရန်</button>
+            <iframe class="drive-iframe" style="margin-top:6px;" src="https://drive.google.com/file/d/YOUR_TATMADAW_MARCH_ID_3/preview" allow="autoplay"></iframe>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- ခေါင်းစဉ် (၄) - ၃ ချောင်းတစ်တန်း -->
+    <div class="category-group">
+      <div class="category-header">
+        <span>ခေါင်းစဉ် (၄) - ယာဉ်အမှတ်အသားနှင့် ဆက်စပ်သက်သေခံ အသံမှတ်တမ်းများ</span>
+        <span style="font-size:12px; color:#546e7a;">(ဖိုင် ၁၀ မှ ၁၂)</span>
+      </div>
+      <div class="audio-grid-3col">
+        <!-- Item 10 -->
+        <div class="audio-card" id="card-10">
+          <div class="audio-card-top" onclick="toggleAudioCard('card-10')">
+            <div class="play-badge">▶</div>
+            <div class="audio-info">
+              <div class="audio-title">၁၀။ ဂိတ်ပိုင် ဦးသန်းထိုက်နှင့် BGO 4P-7634 ယာဉ်မောင်း ချိတ်ဆက်သံ</div>
+              <div class="audio-meta">
+                <span>Google Drive MP3</span>
+                <span class="duration-tag">02:30</span>
+              </div>
+            </div>
+          </div>
+          <div class="embed-drawer">
+            <div class="embed-desc"><strong>အကြောင်းအရာ (နမူနာ):</strong> မြဝတီ 12 Gate အနီး ကားစောင့်စီးရန်နှင့် ကုန်သွယ်ရေးဇုန်တွင် ကားပြောင်းတင်စဉ် ဖုန်းခေါ်ဆိုမှု မှတ်တမ်း။</div>
+            <iframe class="drive-iframe" src="https://drive.google.com/file/d/YOUR_DRIVE_FILE_ID_10/preview" allow="autoplay"></iframe>
+          </div>
+        </div>
+
+        <!-- Item 11 -->
+        <div class="audio-card" id="card-11">
+          <div class="audio-card-top" onclick="toggleAudioCard('card-11')">
+            <div class="play-badge">▶</div>
+            <div class="audio-info">
+              <div class="audio-title">၁၁။ Crown YGN-7 1N-2158 ယာဉ် Sensor Error Alarm အသံတူညီမှု</div>
+              <div class="audio-meta">
+                <span>Google Drive MP3</span>
+                <span class="duration-tag">01:15</span>
+              </div>
+            </div>
+          </div>
+          <div class="embed-drawer">
+            <div class="embed-desc"><strong>အကြောင်းအရာ (နမူနာ):</strong> ဖမ်းဆီးခေါ်ဆောင်စဉ်နှင့် ပြန်လည်လာခေါ်စဉ် စီးနင်းခဲ့သည့် 1N-2158 ကား၏ Sensor Alarm အသံနမူနာ။</div>
+            <iframe class="drive-iframe" src="https://drive.google.com/file/d/YOUR_DRIVE_FILE_ID_11/preview" allow="autoplay"></iframe>
+          </div>
+        </div>
+
+        <!-- Item 12 -->
+        <div class="audio-card" id="card-12">
+          <div class="audio-card-top" onclick="toggleAudioCard('card-12')">
+            <div class="play-badge">▶</div>
+            <div class="audio-info">
+              <div class="audio-title">၁၂။ တိုင်ကြားသူ ကာယကံရှင် မိသားစု၏ ဖြောင့်ချက် အသံမှတ်တမ်း</div>
+              <div class="audio-meta">
+                <span>Google Drive MP3</span>
+                <span class="duration-tag">05:00</span>
+              </div>
+            </div>
+          </div>
+          <div class="embed-drawer">
+            <div class="embed-desc"><strong>အကြောင်းအရာ (နမူနာ):</strong> ဖြစ်စဉ်အစအဆုံးနှင့် သက်ဆိုင်ရာ တပ်မတော်တာဝန်ရှိသူများထံ တင်ပြတိုင်ကြားသည့် အသံမှတ်တမ်း။</div>
+            <iframe class="drive-iframe" src="https://drive.google.com/file/d/YOUR_DRIVE_FILE_ID_12/preview" allow="autoplay"></iframe>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+
 </div>
 
 <script>
+  // မူရင်း Accordion အဖွင့်/အပိတ်
   function toggleAccordion(button) {
     const content = button.nextElementSibling;
     const icon = button.querySelector('.icon');
@@ -290,6 +726,133 @@
       button.classList.add('active');
       icon.textContent = '−';
     }
+  }
+
+  // Audio Card ခေါင်းစဉ်နှိပ်ပါက Embed Player နှင့် အကြောင်းအရာ ဖွင့်/ပိတ်ခြင်း
+  function toggleAudioCard(cardId, isMilitary = false, marchTrack = 1) {
+    const card = document.getElementById(cardId);
+    const drawer = card.querySelector('.embed-drawer');
+    const badge = card.querySelector('.play-badge');
+    const isOpening = !drawer.classList.contains('open');
+
+    if (isOpening) {
+      drawer.classList.add('open');
+      card.classList.add('active-card');
+      badge.textContent = '❚❚';
+      // တီးလုံးကတ်ဖြစ်ပါက ခေါင်းစဉ်နှိပ်လိုက်သည်နှင့် တီးလုံးသံစဉ် တိုက်ရိုက်စတင်ဖွင့်ပေးမည်
+      if (isMilitary) {
+        const btn = document.getElementById('btn-march-' + marchTrack);
+        if (currentMarchTrack !== marchTrack) {
+          startMarchMelody(marchTrack, btn);
+        }
+      }
+    } else {
+      drawer.classList.remove('open');
+      card.classList.remove('active-card');
+      badge.textContent = isMilitary ? '🎵' : '▶';
+      if (isMilitary && currentMarchTrack === marchTrack) {
+        stopMarchMelody();
+      }
+    }
+  }
+
+  // =========================================================================
+  // Web Audio API ဖြင့် မြန်မာ့တပ်မတော် စစ်ချီတေး ဘင်ခရာတီးလုံးသံစဉ် ဖန်တီးခြင်း
+  // (MP3 Link မထည့်ရသေးမီ ခေါင်းစဉ်နှိပ်လိုက်သည်နှင့် တီးလုံးသံ ချက်ချင်းမြည်စေရန်)
+  // =========================================================================
+  let audioCtx = null;
+  let marchInterval = null;
+  let currentMarchTrack = null;
+
+  const marchMelodies = {
+    1: [261.63, 329.63, 392.00, 523.25, 392.00, 329.63, 392.00, 523.25, 587.33, 523.25, 493.88, 392.00, 523.25],
+    2: [293.66, 369.99, 440.00, 587.33, 440.00, 493.88, 587.33, 659.25, 587.33, 440.00, 369.99, 293.66],
+    3: [329.63, 392.00, 493.88, 659.25, 587.33, 493.88, 523.25, 659.25, 783.99, 659.25, 587.33, 493.88]
+  };
+
+  function toggleMarchMelody(trackNum, btnElement) {
+    if (currentMarchTrack === trackNum) {
+      stopMarchMelody();
+    } else {
+      startMarchMelody(trackNum, btnElement);
+    }
+  }
+
+  function startMarchMelody(trackNum, btnElement) {
+    stopMarchMelody();
+    if (!audioCtx) {
+      audioCtx = new (window.AudioContext || window.webkitAudioContext)();
+    }
+    if (audioCtx.state === 'suspended') {
+      audioCtx.resume();
+    }
+
+    currentMarchTrack = trackNum;
+    if (btnElement) {
+      btnElement.classList.add('playing');
+      btnElement.textContent = '⏹ တီးလုံးသံစဉ် ရပ်တန့်ရန်';
+    }
+
+    const notes = marchMelodies[trackNum] || marchMelodies[1];
+    let step = 0;
+
+    function playNote() {
+      if (!currentMarchTrack) return;
+      const now = audioCtx.currentTime;
+
+      // Brass / Trumpet စစ်တီးဝိုင်းသံစဉ်
+      const osc = audioCtx.createOscillator();
+      const gain = audioCtx.createGain();
+      osc.type = 'sawtooth';
+      osc.frequency.setValueAtTime(notes[step % notes.length], now);
+
+      // Lowpass filter ဖြင့် ခရာသံပိုမိုညက်ညောစေရန်
+      const filter = audioCtx.createBiquadFilter();
+      filter.type = 'lowpass';
+      filter.frequency.setValueAtTime(1400, now);
+
+      gain.gain.setValueAtTime(0.14, now);
+      gain.gain.exponentialRampToValueAtTime(0.001, now + 0.34);
+
+      osc.connect(filter);
+      filter.connect(gain);
+      gain.connect(audioCtx.destination);
+
+      osc.start(now);
+      osc.stop(now + 0.35);
+
+      // စစ်ချီဗုံသံ (March Drum Beat)
+      const drumOsc = audioCtx.createOscillator();
+      const drumGain = audioCtx.createGain();
+      drumOsc.type = 'triangle';
+      drumOsc.frequency.setValueAtTime(step % 2 === 0 ? 110 : 85, now);
+      drumOsc.frequency.exponentialRampToValueAtTime(40, now + 0.12);
+
+      drumGain.gain.setValueAtTime(0.18, now);
+      drumGain.gain.exponentialRampToValueAtTime(0.001, now + 0.13);
+
+      drumOsc.connect(drumGain);
+      drumGain.connect(audioCtx.destination);
+      drumOsc.start(now);
+      drumOsc.stop(now + 0.14);
+
+      step++;
+    }
+
+    playNote();
+    marchInterval = setInterval(playNote, 380);
+  }
+
+  function stopMarchMelody() {
+    if (marchInterval) {
+      clearInterval(marchInterval);
+      marchInterval = null;
+    }
+    currentMarchTrack = null;
+    document.querySelectorAll('.synth-btn').forEach(btn => {
+      btn.classList.remove('playing');
+      btn.textContent = '🔊 စစ်ချီတီးလုံးသံစဉ် တိုက်ရိုက်ဖွင့်ရန် / ပိတ်ရန်';
+    });
   }
 </script>
 
